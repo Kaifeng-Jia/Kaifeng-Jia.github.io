@@ -30,4 +30,4 @@ Bachelor of Engineering (B.Eng.) in Optoelectronic Information Science and Engin
 
 ## Projects
 
-{% include publications.html items=site.data.projects.main %}
+{% include publications.html items=site.data.projects.main class_name="research-publications" %}

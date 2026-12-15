@@ -1,26 +1,16 @@
 main:
-  - title: "Human2Dog Retarget: Interaction Preserving Loco-Manipulation from Humans to Quadruped Manipulators (Present)"
+  - title: "DuetMimic: Cooperative Humanoid Loco-Manipulation from Human Demonstrations (Present)"
     description: >-
-      Retargeting human–object interactions to four quadruped manipulators; RL tracking in progress. CS 6758 project with Feiyang Wang and Yucheng Fang.
-    institution: "Cornell University"
-    year: "2026.09 – Present"
-    image: "./assets/img/human2dog-teaser-poster.jpg"
-    video: "./assets/video/human2dog-teaser.mp4"
-    link: "./human2dog-c7b4531d/"
-    page: "./human2dog-c7b4531d/"
-
-  - title: "Cooperative Multi-Agent Humanoid Manipulation (Present)"
-    description: >-
-      Using OMOMO human–object interaction demonstrations and an OmniRetarget-based pipeline, we generate motion references for Unitree G1 humanoids and train single-agent whole-body motion-tracking policies. These pretrained policies are then used to initialize a multi-agent reinforcement learning framework for cooperative humanoid push and pull tasks. We are currently investigating the emergence of cooperative behaviors among multiple humanoid agents without explicitly assigned roles.
+      Training two humanoid robots to move objects together from single-person human demonstrations, using multi-agent reinforcement learning.
     institution: "Carnegie Mellon University"
     mentor: "Hao E. Zhang"
-    year: "2026.06 – Present"
+    year: "2026.07 – Present"
     image: "./assets/img/cmu-cooperative-humanoid-manipulation-poster.jpg"
     video: "./assets/video/cmu-cooperative-humanoid-manipulation.mp4"
 
   - title: "Physics-Aware Architecture for Metalens-Based Monocular Depth (Present)"
     description: >-
-      Building on <em>Physically Grounded Monocular Depth via Nanophotonic Wavefront Encoding</em>, I am designing a PromptDA-inspired architecture that extracts x- and y-direction shifts from polarization images and integrates these optical cues into a depth foundation model for metric depth estimation.
+      Turning per-pixel shifts from metalens polarization images into a prompt for a pretrained depth foundation model.
     institution: "New York University"
     mentor: "Bingxuan Li"
     year: "2026.05 – Present"

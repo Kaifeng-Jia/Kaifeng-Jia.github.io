@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Gait-Conditioned Locomotion on the Go2</title>
+  <meta name="description"
+        content="Gait-Conditioned Locomotion on the Go2: Reproduction, Cost, and Symmetry. One policy trots, paces, bounds and pronks on the Unitree Go2.">
+  <meta name="keywords" content="Walk These Ways, gait conditioning, quadruped, Unitree Go2, symmetry, cost of transport">
+  <!--
+    Template: Nerfies project page (https://github.com/nerfies/nerfies.github.io), CC BY-SA 4.0.
+    Layout conventions (title/subtitle hero, captioned video grid) follow the OmniRetarget,
+    BeyondMimic and UMI on Legs project pages, which are built on the same template.
+    Media under static/media/ come from our own robot videos and simulation renders, so they are in git.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="./static/images/favicon.svg">
+</head>
+<body>
+
+<!-- ===================== Title ===================== -->
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-widescreen">
+      <div class="has-text-centered">
+        <h1 class="title is-1 publication-title">Gait-Conditioned Locomotion on the Go2</h1>
+        <h2 class="subtitle is-3 publication-title publication-subtitle">Reproduction, Cost, and Symmetry</h2>
+        <div class="is-size-5 publication-authors">
+          <span class="author-block"><a href="https://kaifeng-jia.github.io/">Kaifeng Jia</a>,</span>
+          <span class="author-block">Donghao Hong</span>
+        </div>
+        <div class="is-size-5 publication-authors">
+          <span class="author-block">Cornell University</span>
+        </div>
+        <div class="publication-venue">MAE 5110 course project, Fall 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Teaser + TL;DR ===================== -->
+<section class="section teaser">
+  <div class="container is-max-widescreen">
+    <video class="teaser-video autoplay-when-visible" muted loop playsinline controls preload="none"
+           poster="./static/media/teaser.jpg" aria-label="Left: the Unitree Go2 switching gaits in place. Right: trot, pace, bound and pronk in simulation.">
+      <source src="./static/media/teaser.mp4" type="video/mp4">
+    </video>
+    <p class="flagship-caption"><b>Left: Unitree Go2 switching gaits. Right: simulation.</b></p>
+    <p class="tldr-text">
+      We reproduce <a href="https://arxiv.org/abs/2212.03238">Walk These Ways</a> on the Unitree Go2: one policy
+      trots, paces, bounds and pronks on command.
+    </p>
+  </div>
+</section>
+
+<!-- ===================== Method ===================== -->
+<section class="section">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-3 has-text-centered">Method</h2>
+
+    <div class="method-step">
+      <h3 class="method-step-title"><span class="method-num">1</span>A clock per foot sets the gait</h3>
+      <p class="method-step-text">
+        A shared phase advances at the commanded stepping frequency. Each foot adds a fixed offset, and the offsets
+        pick the gait.
+      </p>
+      <figure class="figure-block figure-wide">
+        <picture>
+          <source media="(max-width: 640px)" srcset="./static/media/clock_m.png" width="855" height="835">
+          <img class="figure-img" src="./static/media/clock.png" width="1320" height="513" loading="lazy"
+               alt="Stance schedule of the four feet over one second at 2 Hz for trot, pace, bound and pronk.">
+        </picture>
+        <div class="net-legend">
+          <span class="net-key"><b class="swatch" style="background:#1f4e79"></b>scheduled stance at 2 Hz</span>
+        </div>
+      </figure>
+    </div>
+
+    <div class="method-step">
+      <h3 class="method-step-title"><span class="method-num">2</span>Rewards tie the feet to the clock</h3>
+      <p class="method-step-text">
+        A foot is penalized for ground force when its clock says swing and for slipping when it says stance.
+      </p>
+      <div class="objective" role="img"
+           aria-label="r force equals minus the sum over feet of one minus C i, times one minus exp of minus F i squared over sigma. r slip equals minus the sum over feet of C i times one minus exp of minus v i squared over sigma. C i is the scheduled stance of foot i.">
+        <span class="eq"><i>r</i><sub>force</sub> = &minus;&sum;<sub><i>i</i></sub> (1 &minus; <i>C<sub>i</sub></i>) (1 &minus; exp(&minus;&Vert;<i>F<sub>i</sub></i>&Vert;&sup2;&thinsp;/&thinsp;<i>&sigma;</i>))</span>
+        <span class="eq"><i>r</i><sub>slip</sub> = &minus;&sum;<sub><i>i</i></sub> <i>C<sub>i</sub></i> (1 &minus; exp(&minus;&Vert;<i>v<sub>i</sub></i>&Vert;&sup2;&thinsp;/&thinsp;<i>&sigma;</i>))</span>
+        <span class="eq-note"><i>C<sub>i</sub></i>: scheduled stance of foot <i>i</i></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Hardware ===================== -->
+<section class="section">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-3 has-text-centered">The gaits carry over to the robot</h2>
+    <div class="video-grid cols-2">
+      <div class="video-card">
+        <video class="autoplay-when-visible" muted loop playsinline controls preload="none"
+               poster="./static/media/robot_walk.jpg" aria-label="Unitree Go2 walking across the lab with the gait-conditioned policy">
+          <source src="./static/media/robot_walk.mp4" type="video/mp4">
+        </video>
+        <p class="video-label">Walking</p>
+      </div>
+      <div class="video-card">
+        <video class="autoplay-when-visible" muted loop playsinline controls preload="none"
+               poster="./static/media/robot_switch.jpg" aria-label="Unitree Go2 switching between gaits in place">
+          <source src="./static/media/robot_switch.mp4" type="video/mp4">
+        </video>
+        <p class="video-label">Switching gaits, 1.5&times;</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Cost of multiple gaits ===================== -->
+<section class="section">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-3 has-text-centered">Holding four gaits costs energy, even at equal practice</h2>
+    <p class="section-lead">Each specialist trains for <i>k</i> iterations and the multi-gait policy for 4<i>k</i>.</p>
+    <figure class="figure-block figure-wide">
+      <picture>
+        <source media="(max-width: 640px)" srcset="./static/media/practice_m.png" width="940" height="896">
+        <img class="figure-img" src="./static/media/practice.png" width="1409" height="567" loading="lazy"
+             alt="Cost of transport at 1 m/s against training iterations per gait, for single-gait specialists and the multi-gait policy, in trot, pace, bound and pronk.">
+      </picture>
+    </figure>
+  </div>
+</section>
+
+<!-- ===================== Symmetry ===================== -->
+<section class="section">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-3 has-text-centered">Enforcing symmetry cuts the cost of transport by 22%</h2>
+    <figure class="figure-block figure-narrow">
+      <img class="figure-img" src="./static/media/symmetry.png" width="830" height="567" loading="lazy"
+           alt="Cost of transport averaged over all gaits and speeds: 0.86 without symmetry, 0.66 with data augmentation, 0.67 with a mirror loss.">
+    </figure>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This website is licensed under a <a rel="license"
+              href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons
+            Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+          <p>
+            It is adapted from the <a href="https://github.com/nerfies/nerfies.github.io">source code</a> of the
+            <a href="https://nerfies.github.io">Nerfies</a> project page. The captioned video grid follows the
+            <a href="https://github.com/omniretarget/omniretarget.github.io">OmniRetarget</a> project page.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="./static/js/index.js"></script>
+
+</body>
+</html>

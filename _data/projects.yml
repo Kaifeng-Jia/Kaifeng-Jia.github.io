@@ -1,22 +1,29 @@
 main:
-  - title: "Olin Library Navigation"
-    authors: "Indoor navigation for Olin Library, combining floor-plan graph generation, SLAM, path planning, and AR guidance"
-    journal: "Cornell University M.Eng. Design Project"
-    year: "2025.08 – 2026.05"
-    image: "./assets/img/olin-library-navigation.jpg"
-    link: "https://github.com/Kaifeng-Jia/OlinLibraryNavi"
+  - title: "Human2Dog Retarget: Interaction Preserving Loco-Manipulation from Humans to Quadruped Manipulators"
+    description: >-
+      Retargeting human–object interactions to four quadruped manipulators, and training RL policies that execute the retargeted motions in physics simulation. CS 6758 project with Feiyang Wang and Yucheng Fang.
+    institution: "Cornell University"
+    year: "2026.09 – 2026.11"
+    image: "./assets/img/human2dog-teaser-poster.jpg"
+    video: "./assets/video/human2dog-teaser.mp4"
+    link: "./human2dog-c7b4531d/"
+    page: "./human2dog-c7b4531d/"
+
+  - title: "Multi-Gait Quadruped Locomotion"
+    description: >-
+      Trained a reinforcement learning policy that lets a Unitree Go2 walk in four gaits and switch among them on command, and deployed it on the real robot. A left-right symmetry constraint added to training reduced the policy's energy cost in simulation by about 22%. MAE 5110 project.
+    institution: "Cornell University"
+    year: "2026.09 – 2026.12"
+    image: "./assets/img/go2gait-teaser-poster.jpg"
+    video: "./assets/video/go2gait-teaser.mp4"
+    link: "./go2gait-61b17167/"
+    page: "./go2gait-61b17167/"
 
   - title: "Fast Robots"
-    authors: "Robotics lab reports and course projects"
-    journal: "Cornell University"
+    description: >-
+      Robotics lab reports and course projects
+    institution: "Cornell University"
     year: "2026.01 – 2026.05"
     image: "./assets/img/fast-robots-video-poster.jpg"
     video: "./assets/video/fast-robots.mp4"
     link: "https://kaifeng-jia.github.io/fast-robots/"
-
-  - title: "Smart Desk Assistant"
-    authors: "PiTFT-based assistant with voice interaction and face tracking"
-    journal: "Cornell University"
-    year: "2025.08 – 2025.12"
-    image: "./assets/img/ece5725-smart-desk-assistant.jpg"
-    link: "https://kaifeng-jia.github.io/ECE5725/"
